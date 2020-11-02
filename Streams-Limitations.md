@@ -27,7 +27,7 @@ But it can be easily fixed
 ```ts
 const cmd = ffmpeg();
 cmd.input(fs.createReadStream('image.gif'))
-  .format('gif_pipe'); // <= specify gif_pipe as demuxer
+  .format('gif_pipe'); // <- specify gif_pipe as demuxer
 cmd.output('output.mp4');
 const process = await cmd.spawn();
 await process.complete();
