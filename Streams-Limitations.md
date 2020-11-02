@@ -7,7 +7,7 @@ cmd.input('input.mp4');
 cmd.output(fs.createWriteStream('output.mp4'))
   .format('mp4');
 const process = await cmd.spawn();
-await cmd.complete();
+await process.complete();
 ```
 If we look at the stack trace in FFmpeg's stderr we'll see:
 ```
@@ -21,7 +21,7 @@ const cmd = ffmpeg();
 cmd.input(fs.createReadStream('image.gif'));
 cmd.output('output.mp4');
 const process = await cmd.spawn();
-await cmd.complete();
+await process.complete();
 ```
 But it can be easily fixed 
 ```ts
@@ -30,5 +30,5 @@ cmd.input(fs.createReadStream('image.gif'))
   .format('gif_pipe'); // <= specify gif_pipe as demuxer
 cmd.output('output.mp4');
 const process = await cmd.spawn();
-await cmd.complete();
+await process.complete();
 ```
